@@ -488,7 +488,10 @@ struct IconPicker: View {
             ForEach(DialMode.iconChoices, id: \.self) { icon in
                 Button { selection = icon } label: {
                     MacDialIconView(name: icon,
-                                    primary: icon == selection ? .white : .primary)
+                                    primary: icon == selection ? .white : .primary,
+                                    top: icon == selection ? .white : .black,
+                                    accent: icon == selection ? .white : .accentColor,
+                                    tertiary: icon == selection ? .white : .gray)
                         .frame(width: 30, height: 30)
                         .background(RoundedRectangle(cornerRadius: 7)
                             .fill(icon == selection ? Color.accentColor : Color.primary.opacity(0.06)))

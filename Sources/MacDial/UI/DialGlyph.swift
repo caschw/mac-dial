@@ -17,7 +17,7 @@ enum DialGlyph {
         case .modeIcon:
             let configuration = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
             if let image = MacDialIcon.image(named: modeIcon, configuration: configuration) {
-                image.isTemplate = modeIcon != MacDialIcon.scrollCircularArrows
+                image.isTemplate = modeIcon != MacDialIcon.scrollableList
                 return image
             }
             NSLog("MacDial: unable to load mode symbol %@; using the Orbit glyph", modeIcon)

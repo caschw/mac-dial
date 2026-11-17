@@ -13,7 +13,7 @@ final class DialModeIconTests: XCTestCase {
     }
 
     func testPreviousScrollSymbolsMigrateWithoutChangingOtherSettings() throws {
-        for icon in ["scroll", "scrollable-list"] {
+        for icon in ["scroll", "scrollable-list", "scroll-circular-arrows"] {
             var original = DialConfig()
             original.modes = [
                 DialMode(name: "Custom scroll", icon: icon, enabled: false,
@@ -36,7 +36,7 @@ final class DialModeIconTests: XCTestCase {
     }
 
     func testCurrentCustomAndUnrecognizedIconNamesRemainUnchanged() throws {
-        for icon in ["scroll-circular-arrows", "speaker.wave.2.fill", "custom-symbol",
+        for icon in ["dial.scrollable.list", "speaker.wave.2.fill", "custom-symbol",
                      "", "Scroll", "scrollable-list.custom"] {
             var original = DialConfig()
             original.modes = [DialMode(name: "My mode", icon: icon)]
