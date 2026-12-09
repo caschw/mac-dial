@@ -62,10 +62,18 @@ In ordinary modes, **press & hold** opens the radial menu. Everything can be cha
 
 Scroll uses the bundled `dial.scrollable.list` symbol in Settings, the icon
 picker, the radial menu, the mode label, and the menu bar's Mode icon style.
-Its up arrow uses the accent color; its down arrow uses gray. Saved `scroll`,
-`scrollable-list`, and `scroll-circular-arrows` icon names resolve to the new
+In the radial menu, its top arrow uses the primary label color (black in light
+appearance), its bottom arrow uses the accent color, and its list lines use gray.
+All three layers become more opaque when selected. The icon picker uses white
+for the selected icon, while the menu-bar Mode icon uses black, accent, and gray.
+Saved `scroll`, `scrollable-list`, and `scroll-circular-arrows` icon names resolve to the new
 symbol on load without resetting modes, bindings, or selection. Other chosen
 icons are preserved; the settings schema and storage keys are unchanged.
+
+Radial-menu icons receive small, uniform optical-size corrections where needed.
+The selected icon grows by 8% without changing its slot or submenu indicator.
+Reduce Motion makes the size change immediate rather than animating it. These
+corrections do not change the icon picker, HUD, or menu-bar icon sizes.
 
 The app icon uses Deep Fir green on Blue Slate with native glass lighting.
 The four fixed menu-bar styles share its detached-corner Orbit identity:

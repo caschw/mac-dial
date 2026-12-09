@@ -5,27 +5,6 @@ import SwiftUI
 enum MacDialIcon {
     static let scrollableList = DialMode.scrollIcon
     static let scrollableListScale: CGFloat = 2.0
-    static let dialSelectionScale: CGFloat = 1.08
-
-    /// Optical correction for symbols shown in the radial dial.
-    /// SF Symbols share a point size but not identical visible bounds.
-    static func dialScale(for name: String) -> CGFloat {
-        switch name {
-        case "music.note", "pencil.tip":
-            return 1.10
-        case "plus.magnifyingglass", "arrow.left.arrow.right", "textformat.size":
-            return 1.08
-        case "speaker.wave.2.fill", "arrow.uturn.backward", "square.on.square",
-             "circle.grid.2x2", "slider.horizontal.3":
-            return 1.05
-        default:
-            return 1
-        }
-    }
-
-    static func dialScale(for name: String, isSelected: Bool) -> CGFloat {
-        dialScale(for: name) * (isSelected ? dialSelectionScale : 1)
-    }
 
     static func image(named name: String, accessibilityDescription: String? = nil,
                       configuration: NSImage.SymbolConfiguration? = nil) -> NSImage? {
@@ -33,14 +12,14 @@ enum MacDialIcon {
             let palette = NSImage.SymbolConfiguration(
                 paletteColors: [.black, .controlAccentColor, .gray]
             )
-            guard let image = NSImage(named: NSImage.Name(name))?
-                .withSymbolConfiguration(configuration?.applying(palette) ?? palette) else {
+            guard let source = NSImage(named: NSImage.Name(name))?.copy() as? NSImage,
+                  let image = source.withSymbolConfiguration(configuration?.applying(palette) ?? palette) else {
                 NSLog("MacDial: unable to configure bundled symbol %@", name)
                 return nil
             }
             image.isTemplate = false
-            image.size = NSSize(width: image.size.width * scrollableListScale,
-                                height: image.size.height * scrollableListScale)
+            // This square asset is also used in menu rows and the fixed-height status bar.
+            image.size = NSSize(width: 18, height: 18)
             image.accessibilityDescription = accessibilityDescription
             return image
         }

@@ -337,6 +337,7 @@ private struct SlotIcon: View {
     let slot: GlassDialSlot
     let isSelected: Bool
     let size: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         MacDialIconView(name: slot.symbol,
@@ -345,7 +346,8 @@ private struct SlotIcon: View {
                         accent: Color.accentColor.opacity(isSelected ? 1 : 0.82),
                         tertiary: Color.gray.opacity(isSelected ? 1 : 0.82))
             .font(.system(size: 17, weight: isSelected ? .semibold : .regular))
-            .scaleEffect(MacDialIcon.dialScale(for: slot.symbol, isSelected: isSelected))
+            .scaleEffect(RadialMenuGeometry.iconScale(for: slot.symbol, isSelected: isSelected))
+            .animation(reduceMotion ? nil : .smooth(duration: 0.22), value: isSelected)
             .shadow(color: Color(nsColor: .windowBackgroundColor).opacity(1.0), radius: 14)
             .frame(width: size, height: size)
             .overlay(alignment: .bottomTrailing) {

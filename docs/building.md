@@ -172,6 +172,9 @@ Choose a fresh result-bundle path for each run. These are hostless framework
 tests: the app is built, but is not launched as a test host, so tests neither
 open hardware services nor require Accessibility, Bluetooth, or Input Monitoring
 permission. A controllable test scheduler advances gesture timers synchronously.
+The icon tests also load the built app's compiled scroll symbol through AppKit
+and check its three independent palette layers at HUD, menu-bar, and dial point
+sizes in regular and semibold weights, without launching the app.
 Audio tests cover persistent hiding/reconnection, eligibility, scalar bounds
 and channel balance, compatible mode introduction, protected storage, and live
 arc navigation. Coverage for the app's native integrations and UI is not implied by framework

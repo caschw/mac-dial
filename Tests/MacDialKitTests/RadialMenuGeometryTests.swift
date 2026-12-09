@@ -2,6 +2,32 @@ import XCTest
 import MacDialKit
 
 final class RadialMenuGeometryTests: XCTestCase {
+    func testIconSelectionGrowthComposesWithEveryOpticalCorrection() {
+        let tiers: [(CGFloat, [String])] = [
+            (1.10, ["music.note", "pencil.tip"]),
+            (1.08, ["plus.magnifyingglass", "arrow.left.arrow.right", "textformat.size"]),
+            (1.05, ["speaker.wave.2.fill", "arrow.uturn.backward", "square.on.square",
+                    "circle.grid.2x2", "slider.horizontal.3"]),
+            (1, ["sun.max.fill", "speaker.wave.2.circle", DialMode.scrollIcon]),
+        ]
+        for (baseline, names) in tiers {
+            for name in names {
+                for isSelected in [false, true, true, false] {
+                    XCTAssertEqual(RadialMenuGeometry.iconScale(for: name, isSelected: isSelected),
+                                   baseline * (isSelected ? 1.08 : 1), accuracy: 1e-9, name)
+                }
+            }
+        }
+    }
+
+    func testUnrecognizedIconNamesRemainNeutralButStillGrowWhenSelected() {
+        for name in ["custom.symbol", "", "MUSIC.NOTE", "music.note.fill", " music.note", "\u{1F39B}"] {
+            XCTAssertEqual(RadialMenuGeometry.iconScale(for: name, isSelected: false), 1, name)
+            XCTAssertEqual(RadialMenuGeometry.iconScale(for: name, isSelected: true), 1.08,
+                           accuracy: 1e-9, name)
+        }
+    }
+
     func testRootSectorsTileTheCircleFromTwelveOClock() {
         XCTAssertEqual(RadialMenuGeometry.rootSectors(count: 1), [RadialSector(center: 0, span: 360)])
         let sectors = RadialMenuGeometry.rootSectors(count: 4)

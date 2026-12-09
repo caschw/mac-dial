@@ -25,7 +25,7 @@ haptic output. CoreBluetooth keeps the paired dial ready for instant wake.
 | `Settings` | Codable configuration, stable action enums and bindings, mode selection, and protected settings persistence |
 | `Input` | `GestureInterpreter` maps button/rotation input to actions and menu operations; injectable scheduling and side-effect protocols |
 | `Actions` | `RotationInterpreter` selects effects; `RotationEffectQueue` delivers bounded, ordered batches; `AppSwitchCoordinator` sequences app-switch keys and timers; audio preferences, eligibility, scalar arithmetic, menu payloads, and `AudioOutputCore` discovery/selection/volume rules remain Foundation-only behind the `AudioHardware` protocol |
-| `UI` | Radial-menu selection and detent accumulation, nested-menu navigation (`RadialMenuNavigation`), and dial/arc geometry (`RadialMenuGeometry`) |
+| `UI` | Radial-menu selection and detent accumulation, nested-menu navigation (`RadialMenuNavigation`), and dial/arc geometry and optical icon scaling (`RadialMenuGeometry`) |
 
 MacDialKit imports only Foundation. It does not instantiate hardware services,
 system-event generators, or UI controllers. The app links

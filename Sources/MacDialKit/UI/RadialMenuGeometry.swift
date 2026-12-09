@@ -17,6 +17,25 @@ public struct RadialSector: Equatable {
 
 /// Deterministic geometry for the glass dial and its submenu arcs.
 public enum RadialMenuGeometry {
+    /// Uniform optical correction and selection growth for radial icons.
+    /// Any symbol name is supported; names without a correction retain their native size.
+    /// Custom asset compensation belongs to the renderer and is not included here.
+    public static func iconScale(for name: String, isSelected: Bool) -> CGFloat {
+        let opticalScale: CGFloat
+        switch name {
+        case "music.note", "pencil.tip":
+            opticalScale = 1.10
+        case "plus.magnifyingglass", "arrow.left.arrow.right", "textformat.size":
+            opticalScale = 1.08
+        case "speaker.wave.2.fill", "arrow.uturn.backward", "square.on.square",
+             "circle.grid.2x2", "slider.horizontal.3":
+            opticalScale = 1.05
+        default:
+            opticalScale = 1
+        }
+        return opticalScale * (isSelected ? 1.08 : 1)
+    }
+
     /// Equal wedges filling the root dial, the first centered at twelve o'clock.
     /// Returns an empty array for a non-positive count.
     public static func rootSectors(count: Int) -> [RadialSector] {
